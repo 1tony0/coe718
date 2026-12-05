@@ -1,0 +1,21 @@
+; *************************************************************
+; *** Scatter-Loading Description File (from the USBAudio example)
+; *** MODIFIED for the COE718 Media Center:
+; ***  - ROM limited to 0x78000 so flash sector 29 (0x78000-0x7FFFF)
+; ***    stays free for the BUGHUNT 3D save game (see save.c)
+; ***  - RAM limited to 0x7FE0 because the IAP flash routines use the
+; ***    top 32 bytes of on-chip RAM
+; *************************************************************
+
+LR_IROM1 0x00000000 0x00078000  {    ; load region
+  ER_IROM1 0x00000000 0x00078000  {  ; load address = execution address
+   *.o (RESET, +First)
+   * (+RO)
+  }
+  RW_IRAM1 0x10000000 0x00007FE0  {  ; RW data
+   * (+RW +ZI)
+  }
+  RW_USBRAM 0x20080000 0x00004000  {
+    usbhw.o   (USB_RAM)
+  }
+}
